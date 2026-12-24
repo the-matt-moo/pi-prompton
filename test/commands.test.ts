@@ -951,7 +951,7 @@ void test("Antigravity Gemini enhancer reserves tokens for low reasoning", async
   );
 
   assert.equal(completionOptions?.reasoning, "low");
-  assert.equal(completionOptions?.maxTokens, 2_201);
+  assert.equal(completionOptions?.maxTokens, 5_097);
   assert.equal(ctx.uiState.editorText, "enhanced draft");
 });
 

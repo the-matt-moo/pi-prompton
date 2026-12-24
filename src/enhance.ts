@@ -508,6 +508,12 @@ async function runCompletion(
     );
   }
 
+  if (response.stopReason === "length") {
+    throw new Error(
+      `Prompton enhancer model ${preparation.enhancerModel.label} hit the ${ENHANCER_MAX_OUTPUT_TOKENS}-token output limit before closing the enhanced prompt. Shorten the draft or raise ENHANCER_MAX_OUTPUT_TOKENS.`
+    );
+  }
+
   if (response.stopReason === "error") {
     throw new Error(
       response.errorMessage ??
